@@ -1,0 +1,12 @@
+{
+  "Title": "Lokomotywa zawsze z przodu",
+  "Mode": "Napęd zawsze z przodu",
+  "ModeDescription": "Gdy pociąg lub tramwaj z napędem tylko z jednej strony ma ruszyć napędem do tyłu, zostaje obrócony w miejscu. Metro, pojedyncze wagony i znane typy z kabinami na obu końcach pozostają bez zmian, chyba że lista wyjątków mówi inaczej.",
+  "ModeOff": "Nie",
+  "ModeAllTrainsAndTrams": "Tak, pociągi i tramwaje",
+  "ReloadExceptions": "Wczytaj ponownie listę wyjątków",
+  "ReloadExceptionsDescription": "Czyta jeszcze raz plik cs2-train-type-exceptions.json z folderu moda, bez restartu gry.",
+  "ExceptionsStatus": "Lista wyjątków",
+  "ExceptionsStatusDescription": "Liczba typów nigdy nieobracanych i typów zawsze obracanych. Gdy pliku nie da się odczytać, widać tu powód, a w użyciu zostaje poprzednia lista; bez żadnej listy mod nie obraca niczego.",
+  "ExceptionsStatusValue": "nigdy: {0}, zawsze: {1}"
+}

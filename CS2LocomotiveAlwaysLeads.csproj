@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Configurations>Release</Configurations>
+		<Configuration>Release</Configuration>
+		<AssemblyName>CS2LocomotiveAlwaysLeads</AssemblyName>
+		<RootNamespace>CS2LocomotiveAlwaysLeads</RootNamespace>
+		<Version>1.0.0</Version>
+		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+	</PropertyGroup>
+
+	<Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.props" />
+	<Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.targets" />
+
+	<!-- Replaces the toolchain target that copies the build into the game's Mods folder.
+	     Building this project must never install the mod. -->
+	<Target Name="DeployWIP" AfterTargets="AfterBuild">
+		<Message Text="Not installed into the game. Output: $(OutDir)" Importance="high" />
+	</Target>
+
+	<!-- The files a player needs. Left out: the .pdb files and the Burst libraries. The code uses no Burst, so those libraries
+	     are empty, and both kinds of files contain paths of the computer that built them. -->
+	<Target Name="MakePackage" AfterTargets="DeployWIP">
+		<PropertyGroup>
+			<PackageDir>$(MSBuildProjectDirectory)\bin\package\$(TargetName)</PackageDir>
+		</PropertyGroup>
+		<RemoveDir Directories="$(PackageDir)" />
+		<Copy SourceFiles="$(OutDir)$(TargetName).dll;$(OutDir)cs2-train-type-exceptions.json" DestinationFolder="$(PackageDir)" />
+	</Target>
+
+	<!-- The toolchain publishes the installed copy from the game's Mods folder, which may be an older version.
+	     This project publishes its own fresh package instead. -->
+	<Target Name="PublishOwnPackage" AfterTargets="PublishGetFullPaths">
+		<PropertyGroup>
+			<ContentFullPath>$(PackageDir)</ContentFullPath>
+		</PropertyGroup>
+	</Target>
+
+	<ItemGroup>
+		<Compile Include="src\*.cs" />
+		<EmbeddedResource Include="src\Localization\*.json" LogicalName="Localization.%(Filename).json" WithCulture="false" />
+		<None Include="cs2-train-type-exceptions.json" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="Game"><Private>false</Private></Reference>
+		<Reference Include="Colossal.Core"><Private>false</Private></Reference>
+		<Reference Include="Colossal.IO.AssetDatabase"><Private>false</Private></Reference>
+		<Reference Include="Colossal.Localization"><Private>false</Private></Reference>
+		<Reference Include="Colossal.Logging"><Private>false</Private></Reference>
+		<Reference Include="Colossal.Mathematics"><Private>false</Private></Reference>
+		<Reference Include="Newtonsoft.Json"><Private>false</Private></Reference>
+		<Reference Include="UnityEngine.CoreModule"><Private>false</Private></Reference>
+		<Reference Include="Unity.Burst"><Private>false</Private></Reference>
+		<Reference Include="Unity.Collections"><Private>false</Private></Reference>
+		<Reference Include="Unity.Entities"><Private>false</Private></Reference>
+		<Reference Include="Unity.Mathematics"><Private>false</Private></Reference>
+		<Reference Update="System"><Private>false</Private></Reference>
+		<Reference Update="System.Core"><Private>false</Private></Reference>
+		<Reference Update="System.Data"><Private>false</Private></Reference>
+	</ItemGroup>
+
+</Project>

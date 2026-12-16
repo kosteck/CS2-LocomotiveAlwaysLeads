@@ -1,0 +1,25 @@
+bin/
+obj/
+Library/
+.vs/
+.claude/settings.local.json
+
+# Private working notes and decision log
+CLAUDE.md
+
+# Secrets and local configuration
+.mcp.json
+.env
+.env.*
+*.pfx
+*.key
+
+# Game logs and saves
+*.log
+*.cok
+*.cid
+
+# Offline test: copies of game files and generated projects
+tests/offline/run/
+tests/offline/testdll/
+tests/offline/*/*.csproj

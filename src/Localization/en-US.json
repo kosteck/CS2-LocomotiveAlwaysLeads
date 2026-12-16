@@ -1,0 +1,12 @@
+{
+  "Title": "Locomotive Always Leads",
+  "Mode": "Keep the engine in front",
+  "ModeDescription": "When a train or tram with its engine at one end only is about to leave with the engine at the rear, it is turned on the spot. Metro trains, single cars and known types with a driver's cab at both ends are left alone, unless the list of exceptions says otherwise.",
+  "ModeOff": "No",
+  "ModeAllTrainsAndTrams": "Yes, trains and trams",
+  "ReloadExceptions": "Reload the list of exceptions",
+  "ReloadExceptionsDescription": "Reads cs2-train-type-exceptions.json from the mod's folder again, without a restart of the game.",
+  "ExceptionsStatus": "List of exceptions",
+  "ExceptionsStatusDescription": "Number of types that are never turned and of types that are always turned. If the file could not be read, the reason is shown here and the previous list stays in use; without any list no train is turned.",
+  "ExceptionsStatusValue": "{0} never, {1} always"
+}

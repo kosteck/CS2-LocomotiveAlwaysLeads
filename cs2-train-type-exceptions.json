@@ -1,0 +1,89 @@
+// Exceptions of the mod Locomotive Always Leads Train, by the exact prefab name of the engine.
+// After a change, press "Reload the list of exceptions" in the mod's options, or restart the game.
+// A type in both lists is not turned.
+// If this file is missing or damaged when the game starts, no train is turned.
+{
+  // Never turned: an engine at one end only in the game data, but a driver's cab at both ends (multiple units, push-pull trains).
+  "neverTurn": [
+    // Paradox Mods 137904: S-Bahn Rhein-Ruhr: BR422
+    "BR422VRREngineCar01",
+    "BR422VRREngineCar02",
+    "BR422VRREngineCar03",
+    "BR422VRREngineCar04",
+    "BR422VRREngineCar05",
+    // Paradox Mods 138056: Generic S-Bahn Pack: BR 422/423/424/426/430
+    "BR424GenericEngineCar01",
+    "BR424GenericEngineCar02",
+    "BR424GenericEngineCar03",
+    "BR426GenericEngineCar01",
+    "BR426GenericEngineCar02",
+    "BR426GenericEngineCar04",
+    "BR426GenericEngineCar05",
+    // Paradox Mods 142699: ALSTOM TRAXX 2 - Dostowagen 'Allianz pro Schiene'
+    "CS2BR146-ApS",
+    // Paradox Mods 143606: Generic Talent Train Pack: Talent 2
+    "BR442GenericPantoEngineCar01",
+    "BR442GenericPantoEngineCar02",
+    "BR442GenericPantoEngineCar02-2",
+    "BR442GenericPantoEngineCar03",
+    "BR442GenericPantoEngineCar04",
+    // Paradox Mods 143647: Bombardier Talent 2
+    "BTalent23Cars",
+    "BTalent24Cars",
+    "BTalent25Cars",
+    // Paradox Mods 147492: DB Fernverkehr: ICE 4 Pack
+    "BR412-Tz9010EngineCar01",
+    "BR412-Tz9025EngineCar01",
+    "BR412-Tz9050EngineCar01",
+    "BR412-Tz9204EngineCar01",
+    "BR412-Tz9204EngineCar01xTz9234",
+    "BR412-Tz9234EngineCar01",
+    "BR412-Tz9452EngineCar01",
+    "BR412-Tz9457EngineCar01",
+    // Paradox Mods 147666: Generic ICE4 Pack: ICx HST
+    "BR412-GenericEngineCar01",
+    "BR412-GenericEngineCar01-X",
+    "BR412-GenericEngineCar02",
+    "BR412-GenericEngineCar03",
+    "BR412-GenericEngineCar04",
+    "BR412-GenericEngineCar04-X",
+    "BR412-GenericEngineCar05TD",
+    "BR412-GenericEngineCar05TD-X",
+    // Paradox Mods 151909: Generic Flexity Tram Pack: NGT DXDD
+    "FlexityNGT-GenericFrontPantoCar02",
+    // Paradox Mods 151761: Dresden DVB: NGT DXDD & eCitaro Set
+    "NGT-DVBFrontPantoCar02",
+    // Paradox Mods 154333: Siemens Vectron & DOSTO Coaches
+    "BR193 DOSTO DB Regio Tag der Schiene",
+    // Paradox Mods 155356: BR 146 TRAXX 2 & DOSTO - DB Regio Low Entry (4 Cars)
+    "BR145DBRegio-Dosto-04LE",
+    // Paradox Mods 155357: BR 146 TRAXX 2 & DOSTO -  DB Regio Standard Entry (5, 8Cars)
+    "BR145DBRegio-Dosto-05SE",
+    // Paradox Mods 157045: STADLER FLIRT - Regio DB (4 & 8 Cars)
+    "FLIRT160 - Regio DB (4)",
+    // Paradox Mods 159055: Generic Diesel Regio Trains Pack: BR612
+    "BR612GenericEngineCar01",
+    "BR612GenericEngineCar01-1",
+    "BR612GenericEngineCar01-2",
+    "BR612GenericEngineCar01-3",
+    // Paradox Mods 160944: Generic Siemens Mireo Train Set
+    "BR463GenericEngineCar01",
+    "BR463GenericEngineCar01-1",
+    "BR463GenericEngineCar01-3",
+    "BR463GenericEngineCar01-4"
+  ],
+
+  // Turned although the mod would leave them alone by default: single cars and metro trains that have to run front first.
+  // Trains and trams of several cars with an engine at one end only are turned anyway and need no entry.
+  // An entry changes nothing for a train with an engine at both ends.
+  "alwaysTurn": [
+    // Paradox Mods 157052: Tatra T3SU
+    "komurkaTatraT3SU",
+    // Paradox Mods 160299: MTTA-2 2-sided Streetcar
+    "komurkaMTTA2",
+    // Paradox Mods 167233: Tatra T6A5
+    "komurkaTatraT6A5",
+    // Paradox Mods 167237: Tatra T6C5 (doors on both sides, but its lights do not change direction)
+    "komurkaTatraT6C5"
+  ]
+}
