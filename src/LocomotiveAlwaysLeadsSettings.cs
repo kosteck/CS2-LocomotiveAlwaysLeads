@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Colossal.IO.AssetDatabase;
@@ -12,6 +13,7 @@ namespace CS2LocomotiveAlwaysLeads
     public sealed class LocomotiveAlwaysLeadsSettings : ModSetting
     {
         private const string kStatusValueId = nameof(CS2LocomotiveAlwaysLeads) + ".ExceptionsStatusValue";
+        private const string kSwitchedOffId = nameof(CS2LocomotiveAlwaysLeads) + ".SwitchedOff";
 
         private readonly LocomotiveAlwaysLeadsMod m_Mod;
 
@@ -29,12 +31,14 @@ namespace CS2LocomotiveAlwaysLeads
             set { m_Mod?.ReloadExceptions(); }
         }
 
-        /// <summary>Shown as text: the size of the list, or why the file could not be read.</summary>
-        public string ExceptionsStatus => ExceptionsError != null
-            ? "! " + ExceptionsError
+        /// <summary>Shown as text: the size of the list, why the file could not be read, or that the mod switched itself off.</summary>
+        public string ExceptionsStatus => IsSwitchedOff() ? "! " + Text(kSwitchedOffId, "switched off after an error")
+            : ExceptionsError != null ? "! " + ExceptionsError
             : StatusText();
 
         internal string ExceptionsError;
+        /// <summary>The mod stopped turning trains after an error.</summary>
+        internal Func<bool> IsSwitchedOff = () => false;
 
         public override void SetDefaults()
         {
@@ -56,16 +60,20 @@ namespace CS2LocomotiveAlwaysLeads
                 { "ExceptionsStatus", GetOptionLabelLocaleID(nameof(ExceptionsStatus)) },
                 { "ExceptionsStatusDescription", GetOptionDescLocaleID(nameof(ExceptionsStatus)) },
                 { "ExceptionsStatusValue", kStatusValueId },
+                { "SwitchedOff", kSwitchedOffId },
             };
         }
 
         private static string StatusText()
         {
-            // The active dictionary also holds the English texts that the language lacks.
-            if (!GameManager.instance.localizationManager.activeDictionary.TryGetValue(kStatusValueId, out string format))
-                format = "{0} + {1}";
-            return format.Replace("{0}", TrainTypeExceptions.NeverTurnedCount.ToString(CultureInfo.InvariantCulture))
+            return Text(kStatusValueId, "{0} + {1}").Replace("{0}", TrainTypeExceptions.NeverTurnedCount.ToString(CultureInfo.InvariantCulture))
                 .Replace("{1}", TrainTypeExceptions.AlwaysTurnedCount.ToString(CultureInfo.InvariantCulture));
+        }
+
+        private static string Text(string id, string fallback)
+        {
+            // The active dictionary also holds the English texts that the language lacks.
+            return GameManager.instance.localizationManager.activeDictionary.TryGetValue(id, out string text) ? text : fallback;
         }
     }
 }

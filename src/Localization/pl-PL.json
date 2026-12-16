@@ -8,5 +8,6 @@
   "ReloadExceptionsDescription": "Czyta jeszcze raz plik cs2-train-type-exceptions.json z folderu moda, bez restartu gry.",
   "ExceptionsStatus": "Lista wyjątków",
   "ExceptionsStatusDescription": "Liczba typów nigdy nieobracanych i typów zawsze obracanych. Gdy pliku nie da się odczytać, widać tu powód, a w użyciu zostaje poprzednia lista; bez żadnej listy mod nie obraca niczego.",
-  "ExceptionsStatusValue": "nigdy: {0}, zawsze: {1}"
+  "ExceptionsStatusValue": "nigdy: {0}, zawsze: {1}",
+  "SwitchedOff": "Mod wyłączył się po błędzie. Zacznie działać znowu po wczytaniu miasta; szczegóły są w jego logu."
 }

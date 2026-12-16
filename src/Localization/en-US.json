@@ -8,5 +8,6 @@
   "ReloadExceptionsDescription": "Reads cs2-train-type-exceptions.json from the mod's folder again, without a restart of the game.",
   "ExceptionsStatus": "List of exceptions",
   "ExceptionsStatusDescription": "Number of types that are never turned and of types that are always turned. If the file could not be read, the reason is shown here and the previous list stays in use; without any list no train is turned.",
-  "ExceptionsStatusValue": "{0} never, {1} always"
+  "ExceptionsStatusValue": "{0} never, {1} always",
+  "SwitchedOff": "The mod switched itself off after an error. It starts again when you load a city; details are in its log."
 }

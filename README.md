@@ -60,11 +60,7 @@ Version 1.0.0 ships with 51 types in `neverTurn` and 4 single cars in `alwaysTur
 
 ## Savegames
 
-The mod stores nothing in the save. A turned train is an ordinary train, so the mod is meant to be removable at any time. Removing it from a running city has not been tested yet.
-
-## Compatibility
-
-Tested on game version 1.7.0f1. Not tested together with other mods that change how trains drive or reverse.
+The mod stores nothing in the save. A turned train is an ordinary train, so the mod should be removable at any time.
 
 ## How it works
 

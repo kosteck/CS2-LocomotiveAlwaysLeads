@@ -7,7 +7,7 @@ A code mod is not uploaded from inside the game, unlike an asset. A command buil
 ## First publication
 
 1. Be signed in to Paradox Mods in the game (once is enough), then close the game.
-2. In the project folder: `dotnet publish -c Release -p:PublishProfile=PublishNewMod`. This publishes; there is no second question.
+2. In the project folder: `dotnet publish -c Release -p:PublishProfile=PublishNewMod -tl:off`. This publishes; there is no second question. Without `-tl:off` the output hides the messages of the publisher, including the number of the mod.
 3. The output shows the number of the new mod. Write it into `<ModId Value="" />` in `Properties/PublishConfiguration.xml` and commit. Without it, the next command would make a second mod.
 4. Check the page on Paradox Mods. New mods start as Hidden, visible only to the author ([Paradox Mods, Dev Diary #3](https://mods.paradoxplaza.com/news/dev-diary-3)); the publisher has no setting for it.
 5. Make the mod visible with "Change Visibility", on the website or in the game. The GitHub repository must be public by then, because the description links to it.
@@ -17,8 +17,8 @@ A code mod is not uploaded from inside the game, unlike an asset. A command buil
 
 | What | Command |
 |---|---|
-| New version (raise `ModVersion`, write `ChangeLog`) | `dotnet publish -c Release -p:PublishProfile=PublishNewVersion` |
-| Only texts and pictures | `dotnet publish -c Release -p:PublishProfile=UpdatePublishedConfiguration` |
+| New version (raise `ModVersion`, write `ChangeLog`) | `dotnet publish -c Release -p:PublishProfile=PublishNewVersion -tl:off` |
+| Only texts and pictures | `dotnet publish -c Release -p:PublishProfile=UpdatePublishedConfiguration -tl:off` |
 
 ## Differences from the toolchain
 

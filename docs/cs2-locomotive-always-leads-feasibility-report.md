@@ -1,5 +1,7 @@
 # Feasibility report: the locomotive always leads its train
 
+> **Historical.** Written before any code. The mod now works differently: it also turns trams and cargo trains, turns trains away from platforms, and uses the list in `cs2-train-type-exceptions.json` instead of the recognition rule below. The current behaviour is in the [README](../README.md).
+
 - Date: 2026-12-14. Game 1.7.0f1 (1452.d68f), Unity 2022.3.71f1.
 - Method: reading the decompiled `Game.dll` (ilspycmd 11.2.0), the data of installed train packs, and the IL of installed mods. **Nothing was tested in the game and no mod code was written.**
 - Line numbers refer to ilspycmd output, not to official sources. They change with game updates.

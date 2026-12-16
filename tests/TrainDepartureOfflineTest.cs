@@ -196,6 +196,8 @@ public static class TrainDepartureOfflineTest
             TurnAndDriveTest("branch, tiny lanes, rest of " + length + " m", Departure.Branch, 0f, 3f, 300f, 2f, 2f, length);
         }
 
+        SwitchedOffTest(log);
+
         Console.WriteLine("TEST SUMMARY failures=" + s_Failures);
         return s_Failures == 0 ? 0 : 1;
     }
@@ -225,6 +227,32 @@ public static class TrainDepartureOfflineTest
             Check("option texts complete: " + language.Key, wrong.Length == 0 && language.Value.Values.All(t => !string.IsNullOrWhiteSpace(t)), string.Join(", ", wrong));
             Check("size of the list in the text: " + language.Key, language.Value["ExceptionsStatusValue"].Contains("{0}") && language.Value["ExceptionsStatusValue"].Contains("{1}"));
         }
+    }
+
+    /// <summary>After an error the mod leaves the trains alone, and starts again with the next city.</summary>
+    private static void SwitchedOffTest(TrainDepartureSystem departures)
+    {
+        TrainOrderSnapshotSystem snapshots = departures.World.GetExistingSystemManaged<TrainOrderSnapshotSystem>();
+        Exception reported = null;
+        Action<Exception> writeError = departures.WriteError;
+        Func<Entity, string> names = departures.PrefabName;
+        departures.WriteError = e => reported = e;
+        departures.PrefabName = prefab => throw new InvalidOperationException("test");
+        Entity train = PlatformTrain(s_Rig.Prefab("Error test engine", true, TrackTypes.Train, new float2(9.6f, 9.6f), new float2(4.6f, 5.2f)), s_Coach);
+        Entity engine = s_Rig.Layout(train)[0];
+        Step();
+        Check("error: reported, both systems off", reported is InvalidOperationException && !departures.Enabled && !snapshots.Enabled);
+        departures.PrefabName = names;
+        Reverse(train, PathFlags.Updated);
+        Step();
+        Check("after an error: the train stays as the game left it", s_Rig.Layout(train)[0] != engine);
+        typeof(TrainDepartureSystem).GetMethod("OnGamePreload", BindingFlags.Instance | BindingFlags.NonPublic)
+            .Invoke(departures, new object[] { default(Colossal.Serialization.Entities.Purpose), default(GameMode) });
+        Check("next city: both systems on", departures.Enabled && snapshots.Enabled);
+        // It still stands there with the engine at the rear.
+        Step();
+        Check("next city: trains are turned again", s_Rig.Layout(train)[0] == engine, string.Join(" / ", s_Log));
+        departures.WriteError = writeError;
     }
 
     /// <summary>The normal log level: trains are turned, but single cases are not logged.</summary>

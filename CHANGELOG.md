@@ -2,7 +2,13 @@
 
 All notable changes to this mod are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - unreleased
+## [1.0.1] - unreleased
+
+### Changed
+
+- After an unexpected error the mod stays off only until the next city is loaded, not until the game is restarted, and its options page says so.
+
+## [1.0.0] - 2026-12-16
 
 First public version, published on Paradox Mods as "Locomotive Always Leads".
 

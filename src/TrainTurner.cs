@@ -21,7 +21,9 @@ namespace CS2LocomotiveAlwaysLeads
 {
     /// <summary>
     /// Mirrors a standing train in place before it leaves with its engine at the rear: same stretch of track, same direction of travel,
-    /// original vehicle order. Follows what the game does when it spawns a train. Either everything is written or nothing.
+    /// original vehicle order. Follows what the game does when it spawns a train.
+    /// If the train does not fit, or placing it fails, the vehicles are put back as they were. The steps after that (route, pantographs,
+    /// lane objects, drawn positions) are not undone if one of them throws; <see cref="TrainDepartureSystem"/> then switches itself off.
     /// </summary>
     public sealed class TrainTurner
     {

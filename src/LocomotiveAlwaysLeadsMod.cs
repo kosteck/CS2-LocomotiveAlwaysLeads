@@ -30,8 +30,10 @@ namespace CS2LocomotiveAlwaysLeads
 
                 RegisterSystems(updateSystem);
                 LocomotiveAlwaysLeadsSettings settings = m_Settings;
-                updateSystem.World.GetExistingSystemManaged<TrainDepartureSystem>().Mode = () => TrainTypeExceptions.IsLoaded ? settings.Mode : TrainTurnMode.Off;
-                Log.Info("Version 1.0.0. Mode: " + m_Settings.Mode);
+                TrainDepartureSystem departures = updateSystem.World.GetExistingSystemManaged<TrainDepartureSystem>();
+                settings.IsSwitchedOff = () => !departures.Enabled;
+                departures.Mode = () => TrainTypeExceptions.IsLoaded ? settings.Mode : TrainTurnMode.Off;
+                Log.Info("Version 1.0.1. Mode: " + m_Settings.Mode);
                 if (GameManager.instance.modManager.TryGetExecutableAsset(this, out ExecutableAsset asset))
                     m_ExceptionsPath = Path.Combine(Path.GetDirectoryName(asset.path), TrainTypeExceptions.FileName);
                 ReloadExceptions();

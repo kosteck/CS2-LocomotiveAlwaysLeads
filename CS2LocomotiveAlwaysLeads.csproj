@@ -5,7 +5,7 @@
 		<Configuration>Release</Configuration>
 		<AssemblyName>CS2LocomotiveAlwaysLeads</AssemblyName>
 		<RootNamespace>CS2LocomotiveAlwaysLeads</RootNamespace>
-		<Version>1.0.0</Version>
+		<Version>1.0.1</Version>
 		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
 	</PropertyGroup>
 

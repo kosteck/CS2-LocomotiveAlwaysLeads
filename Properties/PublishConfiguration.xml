@@ -1,7 +1,7 @@
 <Publish>
 	<!-- Read by the CS2 modding toolchain on publishing (docs/publication/cs2-locomotive-always-leads-how-to-publish.md). Nothing is published by a build.
-	     ModId stays empty until the first publication; then paste the id from the output window here, or updates create a new mod. -->
-	<ModId Value="" />
+	     Without the ModId a later command would create a second mod. -->
+	<ModId Value="172430" />
 	<DisplayName Value="Locomotive Always Leads" />
 	<!-- At most 200 characters (Paradox Mods). -->
 	<ShortDescription Value="No more trains running backwards: trains with a locomotive and one-directional trams are turned on the spot, so that the driver's cab leads." />
@@ -58,10 +58,10 @@ The source code is published on [GitHub](https://github.com/kosteck/CS2-Locomoti
 	<Screenshot Value="assets/publication/screenshots/cs2-locomotive-always-leads-before-after-train.jpg" />
 	<Screenshot Value="assets/publication/screenshots/cs2-locomotive-always-leads-before-after-trams.jpg" />
 	<Tag Value="Code Mod" />
-	<ModVersion Value="1.0.0" />
+	<ModVersion Value="1.0.1" />
 	<!-- Tested only on 1.7.0f1. -->
 	<GameVersion Value="1.7.*" />
-	<ChangeLog Value="First public version. Trains and trams with their only engine at the rear are turned on the spot before they leave; editable list of exceptions with a reload button." />
+	<ChangeLog Value="After an unexpected error the mod stays off only until the next city is loaded, and its options page says so." />
 	<!-- The repository must be public before the mod is. -->
 	<ExternalLink Type="github" Url="https://github.com/kosteck/CS2-LocomotiveAlwaysLeads" />
 </Publish>

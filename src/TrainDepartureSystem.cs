@@ -71,6 +71,7 @@ namespace CS2LocomotiveAlwaysLeads
         internal Action<string> Write = message => LocomotiveAlwaysLeadsMod.Log.Info(message);
         /// <summary>Single cases, summaries and cost: only for someone who looks for a fault.</summary>
         internal Action<string> WriteDetail = message => LocomotiveAlwaysLeadsMod.Log.Debug(message);
+        internal Action<Exception> WriteError = e => LocomotiveAlwaysLeadsMod.Log.Error(e, "Turning trains switched itself off after an error; trains run as without the mod until a city is loaded again");
         internal Func<bool> DetailsWanted = () => LocomotiveAlwaysLeadsMod.Log.isDebugEnabled;
         /// <summary>Replaces the game's prefab names in offline tests.</summary>
         internal Func<Entity, string> PrefabName = null;
@@ -90,6 +91,9 @@ namespace CS2LocomotiveAlwaysLeads
         protected override void OnGamePreload(Purpose purpose, GameMode mode)
         {
             base.OnGamePreload(purpose, mode);
+            // After an error both systems stay off only for the city in which it happened.
+            Enabled = true;
+            m_SnapshotSystem.Enabled = true;
             // Entities of the previous city mean nothing in the next one.
             m_LastReversalFrame.Clear();
             m_Turns.Clear();
@@ -127,7 +131,7 @@ namespace CS2LocomotiveAlwaysLeads
             {
                 Enabled = false;
                 m_SnapshotSystem.Enabled = false;
-                LocomotiveAlwaysLeadsMod.Log.Error(e, "Turning trains switched itself off after an error; trains run as without the mod");
+                WriteError(e);
             }
         }
 
