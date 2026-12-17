@@ -93,7 +93,7 @@ The player opens a train's details and sees whether its type is turned. One clic
 - **FR-007**: The mod MUST come with a predefined list of types that are turned and types that are left alone.
 - **FR-008**: The train's details MUST show the rule for its type and let the player switch it.
 - **FR-009**: The mode and the player's choices MUST be kept in the mod's settings, apply to every city and never be written into a save.
-- **FR-010**: The player's choice MUST win over the predefined list, also after an update.
+- **FR-010**: The player's choice MUST win over the predefined list, also after an update. Since 1.1.0: a list of the player in its own file under `ModsData`, which the mod creates but never changes, and a button in the options that opens its folder (PO 2026-12-16).
 - **FR-011**: In the mode "all trains and trams", the mod MUST ignore the rules per type: every train and tram of FR-003 is turned, push-pull trains included (PO 2026-12-15). Replaced by FR-003a on 2026-12-16.
 - **FR-012**: Trams MUST be covered by the mode "all" and by the choice per type.
 - **FR-013**: The options MUST offer a reset to defaults, which removes the player's choices (PO 2026-12-15).

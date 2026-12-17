@@ -17,8 +17,8 @@ When the game reverses a train, for example at a terminus, it leaves every vehic
 It leaves alone:
 
 - trains and trams with an engine at both ends in the game data (the passenger trains, trams and metro of the base game, and many multiple units); the cargo trains of the base game have their engine at the front only, so they are turned;
-- known multiple units and push-pull trains with a driver's cab at both ends whose game data shows an engine at one end only (list of exceptions, below);
-- metro trains and single cars, unless the list of exceptions says otherwise;
+- known multiple units and push-pull trains with a driver's cab at both ends whose game data shows an engine at one end only (lists of exceptions, below);
+- metro trains and single cars, unless a list of exceptions says otherwise;
 - trains that are moving or still boarding, until they stand ready to leave.
 
 ## Options
@@ -26,14 +26,20 @@ It leaves alone:
 The mod has a page in the game's options:
 
 - a switch, "Keep the engine in front": "No" or "Yes, trains and trams" (the default);
-- a button that reads the list of exceptions again without restarting the game;
-- a line that shows how many types are never turned and always turned, or why the file could not be read.
+- a button that reads both lists of exceptions again without restarting the game;
+- a button that opens the folder with your own list;
+- a line for each list that shows how many types are never turned and always turned, or why the file could not be read.
 
 Settings are kept in the game's settings folder, never in a save.
 
-## List of exceptions
+## Lists of exceptions
 
-`cs2-train-type-exceptions.json` is installed next to the mod's DLL. It holds exact prefab names of engines in two lists; `//` comments are allowed.
+There are two files with the same format:
+
+- `cs2-train-type-exceptions.json`, next to the mod's DLL: the mod's own list. An update of the mod replaces it.
+- `cs2-my-train-type-exceptions.json`, in `ModsData/CS2LocomotiveAlwaysLeads` in the game's data folder: your list. The mod creates it empty and never changes it afterwards. For a type in both files, your list decides.
+
+Each file holds exact prefab names of engines in two sections; `//` comments are allowed.
 
 ```jsonc
 {
@@ -44,18 +50,17 @@ Settings are kept in the game's settings folder, never in a save.
 }
 ```
 
-- A name in both lists is not turned; the log warns about it.
+- A name in both sections of one file is not turned; the log warns about it.
 - An `alwaysTurn` entry for a train with an engine at both ends changes nothing; the log notes it.
-- If the file is missing or damaged when the game starts, no train is turned. If a reload fails, the previous list stays in use.
+- If the mod's list is missing or damaged when the game starts, no train is turned. If your list is damaged, the mod's list still works. If a reload fails, the previous list stays in use.
 - The mod logs the exact name of every engine type the first time it sees it, so you can copy names from the log.
-- An update of the mod will probably replace the file, together with any changes you made. Keep a copy of your changes.
 
-Version 1.0.0 ships with 51 types in `neverTurn` and 4 single cars in `alwaysTurn`, all from assets on Paradox Mods.
+The mod ships with 51 types in `neverTurn` and 4 single cars in `alwaysTurn`, all from assets on Paradox Mods.
 
 ## Known limitations
 
 - The swap is visible: the whole train changes ends at once.
-- Multiple units and push-pull trains that are not on the list, and whose game data shows an engine at one end only, are turned engine first. Add them to `neverTurn`.
+- Multiple units and push-pull trains that are not on the list, and whose game data shows an engine at one end only, are turned engine first. Add them to `neverTurn` in your list.
 - Types are recognised by exact prefab name; a renamed or new asset needs a new entry.
 
 ## Savegames
@@ -89,7 +94,7 @@ powershell -ExecutionPolicy Bypass -File tests\offline\cs2-build-and-run-offline
 
 ## Log
 
-`Logs/CS2LocomotiveAlwaysLeads.log` in the game's data folder holds the version, the list of exceptions, every new train type with its exact name, and problems. Single turns are logged only at the log level DEBUG.
+`Logs/CS2LocomotiveAlwaysLeads.log` in the game's data folder holds the version, the lists of exceptions, every new train type with its exact name, and problems. Single turns are logged only at the log level DEBUG.
 
 ## Translations
 

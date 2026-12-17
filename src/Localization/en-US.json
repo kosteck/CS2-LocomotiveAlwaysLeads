@@ -4,10 +4,14 @@
   "ModeDescription": "When a train or tram with its engine at one end only is about to leave with the engine at the rear, it is turned on the spot. Metro trains, single cars and known types with a driver's cab at both ends are left alone, unless the list of exceptions says otherwise.",
   "ModeOff": "No",
   "ModeAllTrainsAndTrams": "Yes, trains and trams",
-  "ReloadExceptions": "Reload the list of exceptions",
-  "ReloadExceptionsDescription": "Reads cs2-train-type-exceptions.json from the mod's folder again, without a restart of the game.",
-  "ExceptionsStatus": "List of exceptions",
-  "ExceptionsStatusDescription": "Number of types that are never turned and of types that are always turned. If the file could not be read, the reason is shown here and the previous list stays in use; without any list no train is turned.",
+  "ReloadExceptions": "Reload the lists of exceptions",
+  "ReloadExceptionsDescription": "Reads the mod's list and your list again, without a restart of the game.",
+  "ExceptionsStatus": "The mod's list",
+  "ExceptionsStatusDescription": "Number of types that are never turned and of types that are always turned, from the list that comes with the mod. If the file could not be read, the reason is shown here and the previous list stays in use; without any list no train is turned.",
+  "OpenPlayerExceptionsFolder": "Open the folder of your list",
+  "OpenPlayerExceptionsFolderDescription": "Opens the folder with cs2-my-train-type-exceptions.json. Add the names of engines there, save the file and reload the lists. An update of the mod does not change this file.",
+  "PlayerExceptionsStatus": "Your list",
+  "PlayerExceptionsStatusDescription": "Number of types that are never turned and of types that are always turned, from your own list. It decides for types that are in both lists. If the file could not be read, the reason is shown here.",
   "ExceptionsStatusValue": "{0} never, {1} always",
   "SwitchedOff": "The mod switched itself off after an error. It starts again when you load a city; details are in its log."
 }

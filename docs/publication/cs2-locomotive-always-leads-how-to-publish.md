@@ -20,6 +20,8 @@ A code mod is not uploaded from inside the game, unlike an asset. A command buil
 | New version (raise `ModVersion`, write `ChangeLog`) | `dotnet publish -c Release -p:PublishProfile=PublishNewVersion -tl:off` |
 | Only texts and pictures | `dotnet publish -c Release -p:PublishProfile=UpdatePublishedConfiguration -tl:off` |
 
+Both commands replace the description on Paradox Mods with the one in `Properties/PublishConfiguration.xml`. The page may have been edited on the website since: compare it with the file first and bring such changes into the file.
+
 ## Differences from the toolchain
 
 The toolchain uploads the copy in the game's `Mods` folder. This project never installs itself, so that copy may be an older version; the targets `MakePackage` and `PublishOwnPackage` in the csproj make the publisher upload the fresh package from `bin\package` instead. The package holds only the DLL and the list of exceptions. The `.pdb` files and the Burst libraries stay out: the code uses no Burst, and they contain local paths with the user name.

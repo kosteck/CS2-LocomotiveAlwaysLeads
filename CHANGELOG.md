@@ -2,7 +2,12 @@
 
 All notable changes to this mod are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.1] - unreleased
+## [1.1.0] - 2026-12-17
+
+### Added
+
+- The player's own list of exceptions, `ModsData/CS2LocomotiveAlwaysLeads/cs2-my-train-type-exceptions.json`. Updates of the mod do not change it, and it decides for types that are also in the mod's list.
+- Options page: a button that opens the folder of that list, and a line with its status.
 
 ### Changed
 

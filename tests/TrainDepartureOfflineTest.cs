@@ -67,7 +67,7 @@ public static class TrainDepartureOfflineTest
 
         OptionTextsTest();
         Check("no list before the file is read", !TrainTypeExceptions.IsLoaded);
-        TrainTypeExceptions.Load(ExceptionsPath);
+        TrainTypeExceptions.Mod.Load(ExceptionsPath);
 
         var world = new World("cs2-locomotive-offline-test");
         s_Entities = world.EntityManager;
@@ -156,6 +156,7 @@ public static class TrainDepartureOfflineTest
 
         ExceptionsTest();
         ReloadExceptionsTest();
+        PlayerExceptionsTest();
         ModeTest();
         RefusedTurnTest();
         StandingTrainTest();
@@ -274,7 +275,7 @@ public static class TrainDepartureOfflineTest
 
     private static void ExceptionsTest()
     {
-        Check("list of exceptions: 51 types never turned, four always, none in both lists", TrainTypeExceptions.NeverTurnedCount == 51 && TrainTypeExceptions.AlwaysTurnedCount == 4 && TrainTypeExceptions.NamesInBothLists().Count == 0);
+        Check("list of exceptions: 51 types never turned, four always, none in both lists", TrainTypeExceptions.Mod.NeverTurnedCount == 51 && TrainTypeExceptions.Mod.AlwaysTurnedCount == 4 && TrainTypeExceptions.Mod.NamesInBothSections().Count == 0);
         Entity listedFront = s_Rig.Prefab("BR412-GenericEngineCar04-X", true, TrackTypes.Train, new float2(9.6f, 9.6f), new float2(4.6f, 5.2f));
         Entity listed = PlatformTrain(listedFront, s_Coach, s_Coach);
         Expect("type on the list of exceptions", listed, PathFlags.Updated, "leave: on the list of exceptions");
@@ -321,7 +322,7 @@ public static class TrainDepartureOfflineTest
         Check("before the reload: single car left alone", s_Log.Count == 0 && IsBackwards(car), string.Join(" || ", s_Log));
 
         File.WriteAllText(path, "// comment\n{ \"neverTurn\": [ /* x */ \"Reload test engine\", \"Both lists\", ], \"alwaysTurn\": [ \"Reload test car\", \"Reload test metro\", \"Two engines\", \"Both lists\" ] }");
-        TrainTypeExceptions.Load(path);
+        TrainTypeExceptions.Mod.Load(path);
         s_Rig.DestroyTrain(car);
         s_Rig.Tracks.Remove(car);
         car = PlatformTrain(carType);
@@ -329,14 +330,14 @@ public static class TrainDepartureOfflineTest
         Expect("after the reload: single car turned", car, PathFlags.Updated, TrainTurner.Turned);
 
         Expect("metro on the list: turned", metro, PathFlags.Updated, TrainTurner.Turned, "| metro ");
-        Check("name in both lists is reported", string.Join(",", TrainTypeExceptions.NamesInBothLists()) == "Both lists");
+        Check("name in both lists is reported", string.Join(",", TrainTypeExceptions.Mod.NamesInBothSections()) == "Both lists");
         Step();
         s_Log.Clear();
         Reverse(both, PathFlags.Updated);
         Step();
         Check("name in both lists: not turned", s_Log.Count == 0 && IsBackwards(both), string.Join(" || ", s_Log));
 
-        TrainTypeExceptions.Load(path);
+        TrainTypeExceptions.Mod.Load(path);
         s_Log.Clear();
         Step();
         Step();
@@ -346,14 +347,64 @@ public static class TrainDepartureOfflineTest
         {
             File.WriteAllText(path, damaged);
             bool refused = false;
-            try { TrainTypeExceptions.Load(path); }
+            try { TrainTypeExceptions.Mod.Load(path); }
             catch (Exception) { refused = true; }
             Check("damaged file refused, list kept: " + damaged, refused && TrainTypeExceptions.Revision == revision && TrainTypeExceptions.IsNeverTurned("Reload test engine"));
         }
         File.Delete(path);
-        TrainTypeExceptions.Load(ExceptionsPath);
+        TrainTypeExceptions.Mod.Load(ExceptionsPath);
         // These trains are gone before their follow-up lines.
         foreach (Entity gone in new[] { train, car, metro, twoEngines, both })
+        {
+            s_Rig.DestroyTrain(gone);
+            s_Rig.Tracks.Remove(gone);
+        }
+        s_TurnedLines = turnedLines;
+    }
+
+    /// <summary>The player's own list: created empty, never overwritten, and stronger than the mod's list.</summary>
+    private static void PlayerExceptionsTest()
+    {
+        string folder = Path.Combine(Path.GetDirectoryName(ExceptionsPath), "player", "new folder");
+        string path = Path.Combine(folder, TrainTypeExceptions.PlayerFileName);
+        TrainTypeExceptionList player = TrainTypeExceptions.Player;
+        TrainTypeExceptions.CreatePlayerFile(path);
+        player.Load(path);
+        Check("player's list: created, empty and readable", player.IsLoaded && player.NeverTurnedCount == 0 && player.AlwaysTurnedCount == 0);
+
+        const string never = "Player test engine", modNever = "BR412-GenericEngineCar04-X", modAlways = "komurkaTatraT3SU";
+        Entity train = PlatformTrain(s_Rig.Prefab(never, true, TrackTypes.Train, new float2(9.6f, 9.6f), new float2(4.6f, 5.2f)), s_Coach);
+        Entity listed = PlatformTrain(s_Rig.Prefab(modNever, true, TrackTypes.Train, new float2(9.6f, 9.6f), new float2(4.6f, 5.2f)), s_Coach);
+        Entity car = PlatformTrain(SingleCar(modAlways));
+        Expect("empty player's list: the mod's list counts", listed, PathFlags.Updated, "leave: on the list of exceptions");
+        int turnedLines = s_TurnedLines;
+
+        string text = "{ \"neverTurn\": [ \"" + never + "\", \"" + modAlways + "\" ], \"alwaysTurn\": [ \"" + modNever + "\" ] }";
+        File.WriteAllText(path, text);
+        TrainTypeExceptions.CreatePlayerFile(path);
+        Check("player's list: an existing file is not touched", File.ReadAllText(path) == text);
+        player.Load(path);
+        Expect("player: never turn", train, PathFlags.Updated, "leave: on the list of exceptions");
+        s_Log.Clear();
+        Step();
+        Step();
+        Check("player: turn a type that the mod never turns", !IsBackwards(listed) && s_Rig.Layout(listed)[0] == listed, string.Join(" || ", s_Log));
+        s_Log.Clear();
+        Reverse(car, PathFlags.Updated);
+        Step();
+        Check("player: leave a single car that the mod turns", s_Log.Count == 0 && IsBackwards(car), string.Join(" || ", s_Log));
+
+        File.WriteAllText(path, "{ \"neverTurn\": [ \"a\" \"b\" ], \"alwaysTurn\": [] }");
+        bool refused = false;
+        try { player.Load(path); }
+        catch (Exception) { refused = true; }
+        Check("player's list damaged: previous list kept, the mod's list too", refused && TrainTypeExceptions.IsNeverTurned(never) && TrainTypeExceptions.IsLoaded && TrainTypeExceptions.Mod.NeverTurnedCount == 51);
+
+        File.Delete(path);
+        TrainTypeExceptions.CreatePlayerFile(path);
+        player.Load(path);
+        Check("player's list deleted: empty again, the mod's list counts", TrainTypeExceptions.IsNeverTurned(modNever) && TrainTypeExceptions.IsAlwaysTurned(modAlways) && !TrainTypeExceptions.IsNeverTurned(never));
+        foreach (Entity gone in new[] { train, listed, car })
         {
             s_Rig.DestroyTrain(gone);
             s_Rig.Tracks.Remove(gone);

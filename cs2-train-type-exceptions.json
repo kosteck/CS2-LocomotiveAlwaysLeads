@@ -1,5 +1,5 @@
 // Exceptions of the mod Locomotive Always Leads, by the exact prefab name of the engine.
-// After a change, press "Reload the list of exceptions" in the mod's options, or restart the game.
+// An update of the mod replaces this file. Put your own entries in your own list: "Open the folder of your list" in the mod's options.
 // A type in both lists is not turned.
 // If this file is missing or damaged when the game starts, no train is turned.
 {

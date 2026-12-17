@@ -6,7 +6,7 @@
 	<!-- At most 200 characters (Paradox Mods). -->
 	<ShortDescription Value="No more trains running backwards: trains with a locomotive and one-directional trams are turned on the spot, so that the driver's cab leads." />
 	<LongDescription>
-When a train in Cities: Skylines II reverses, for example at a terminus, the game keeps the vehicles where they are and simply drives the other way. That works well for the vanilla passenger trains, but not for a train made of one locomotive and a set of coaches or wagons: it then runs with the locomotive at the back, pushing the whole train. **Locomotive Always Leads** fixes that: whenever such a train or tram sets off with its engine (or its only driver's cab) at the rear, the mod turns it round on the spot, so that the driver leads again.
+When a train in Cities: Skylines II reverses, for example at a station, the game keeps the vehicles where they are and simply drives the other way. That works well for the vanilla passenger trains, but not for a train made of one locomotive and a set of coaches or wagons: it then runs with the locomotive at the back, pushing the whole train. **Locomotive Always Leads** fixes that: whenever such a train or tram sets off with its engine (or its only driver's cab) at the rear, the mod turns it round on the spot, so that the driver leads again.
 
 **What it does in detail**
 
@@ -19,29 +19,30 @@ When a train in Cities: Skylines II reverses, for example at a terminus, the gam
 **What it leaves alone**
 
 - Trains and trams with an engine at both ends in the game data (the passenger trains, trams and metro of the base game, and many multiple units). The cargo trains of the base game have their engine at the front only, so they are turned.
-- 51 known multiple units, push-pull trains and trams from Paradox Mods that have a driver's cab at both ends, although the game data shows an engine at one end only. They are listed in a predefined file that you can edit yourself (see below).
-- Metro trains and single-car vehicles, unless the list of exceptions says otherwise.
+- 51 known multiple units, push-pull trains and trams from Paradox Mods that have a driver's cab at both ends, although the game data shows an engine at one end only. They are on a predefined list; you can overrule it with your own (see below).
+- Metro trains and single-car vehicles, unless a list of exceptions says otherwise.
 - Trains that are moving or still boarding; they are turned once they stand ready to leave. A train that cannot be turned where it stands (for example because the track under it is not connected) may run backwards until the game reverses it again.
 
 **Options**
 
 - A switch, "Keep the engine in front": "No" or "Yes, trains and trams" (the default). It is stored in the game's settings, not in your save.
-- A button that reloads the list of exceptions without restarting the game, and a line that shows its status.
+- A button that reloads the lists of exceptions without restarting the game, and lines that show their status.
+- A button that opens the folder with your own list.
 
-**List of exceptions**
+**Lists of exceptions**
 
-The file `cs2-train-type-exceptions.json` in the mod's folder has two lists of engine prefab names:
+The mod comes with its own list. Your list is the file `cs2-my-train-type-exceptions.json`, which the mod creates for you; updates do not change it, and for a type in both lists yours decides. Each file has two sections with engine prefab names:
 
 - `neverTurn`: types that are never turned, for example multiple units and push-pull trains that have a cab at both ends but are not marked in the game data as having an engine at both ends.
 - `alwaysTurn`: types the mod would normally leave alone (single cars, metro with an engine at one end) that should run front first.
 
-If a train with a cab at both ends is turned by mistake, add the exact name of its engine to `neverTurn` and press the reload button. You can find the name in the mod's log, `CS2LocomotiveAlwaysLeads.log`. Note: an update of the mod will probably replace this file together with your changes, so keep a copy.
+If a train with a cab at both ends is turned by mistake, open the folder of your list from the options, add the exact name of its engine to `neverTurn` and press the reload button. You can find the name in the mod's log, `CS2LocomotiveAlwaysLeads.log`.
 
 **Known limitations**
 
 - The jump is visible: the whole train changes ends at once.
-- Push-pull trains and multiple units that are not on the list, and whose game data shows an engine at one end only, are turned engine first. If that is wrong for a train, add it to `neverTurn` and let me know, so that I can update the default list.
-- If the list file is missing or damaged when the game starts, no train is turned. If a reload fails, the previous list stays in use.
+- Push-pull trains and multiple units that are not on the list, and whose game data shows an engine at one end only, are turned engine first. If that is wrong for a train, add it to `neverTurn` in your list and let me know, so that I can update the default list.
+- If the mod's list is missing or damaged when the game starts, no train is turned. If a reload fails, the previous list stays in use.
 - Trains are recognised by their exact prefab name; a renamed or new asset may need a new entry.
 
 **Savegames and removal**
@@ -58,10 +59,12 @@ The source code is published on [GitHub](https://github.com/kosteck/CS2-Locomoti
 	<Screenshot Value="assets/publication/screenshots/cs2-locomotive-always-leads-before-after-train.jpg" />
 	<Screenshot Value="assets/publication/screenshots/cs2-locomotive-always-leads-before-after-trams.jpg" />
 	<Tag Value="Code Mod" />
-	<ModVersion Value="1.0.1" />
+	<ModVersion Value="1.1.0" />
 	<!-- Tested only on 1.7.0f1. -->
 	<GameVersion Value="1.7.*" />
-	<ChangeLog Value="After an unexpected error the mod stays off only until the next city is loaded, and its options page says so." />
+	<ChangeLog Value="Your own list of exceptions in a separate file that updates do not replace, and a button that opens its folder. After an unexpected error the mod stays off only until the next city is loaded, and its options page says so." />
 	<!-- The repository must be public before the mod is. -->
 	<ExternalLink Type="github" Url="https://github.com/kosteck/CS2-LocomotiveAlwaysLeads" />
+	<ExternalLink Type="discord" Url="https://discord.com/channels/1024242828114673724/1578913892472590427" />
+	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/locomotive-always-leads.1955592/" />
 </Publish>

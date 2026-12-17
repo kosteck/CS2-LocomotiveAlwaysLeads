@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Colossal;
 using Colossal.IO.AssetDatabase;
 using Colossal.Localization;
 using Colossal.Logging;
+using Colossal.PSI.Environment;
 using Game;
 using Game.Modding;
 using Game.SceneFlow;
@@ -19,6 +21,8 @@ namespace CS2LocomotiveAlwaysLeads
         private LocomotiveAlwaysLeadsSettings m_Settings;
         private string m_ExceptionsPath;
 
+        private static string PlayerExceptionsPath => Path.Combine(EnvPath.kUserDataPath, "ModsData", nameof(CS2LocomotiveAlwaysLeads), TrainTypeExceptions.PlayerFileName);
+
         public void OnLoad(UpdateSystem updateSystem)
         {
             try
@@ -33,7 +37,7 @@ namespace CS2LocomotiveAlwaysLeads
                 TrainDepartureSystem departures = updateSystem.World.GetExistingSystemManaged<TrainDepartureSystem>();
                 settings.IsSwitchedOff = () => !departures.Enabled;
                 departures.Mode = () => TrainTypeExceptions.IsLoaded ? settings.Mode : TrainTurnMode.Off;
-                Log.Info("Version 1.0.1. Mode: " + m_Settings.Mode);
+                Log.Info("Version 1.1.0. Mode: " + m_Settings.Mode);
                 if (GameManager.instance.modManager.TryGetExecutableAsset(this, out ExecutableAsset asset))
                     m_ExceptionsPath = Path.Combine(Path.GetDirectoryName(asset.path), TrainTypeExceptions.FileName);
                 ReloadExceptions();
@@ -58,25 +62,54 @@ namespace CS2LocomotiveAlwaysLeads
             }
         }
 
-        /// <summary>Also called by the button in the options. Never throws.</summary>
+        /// <summary>Reads both lists. Also called by the button in the options. Never throws.</summary>
         internal void ReloadExceptions()
         {
+            m_Settings.ExceptionsError = Read(TrainTypeExceptions.Mod, "mod's list", m_ExceptionsPath, "no train is turned");
+            string error = null;
             try
             {
-                if (m_ExceptionsPath == null)
-                    throw new FileNotFoundException("the folder of the mod is unknown");
-                TrainTypeExceptions.Load(m_ExceptionsPath);
-                m_Settings.ExceptionsError = null;
-                Log.Info("EXCEPTIONS | never turned " + TrainTypeExceptions.NeverTurnedCount + ", always turned "
-                    + TrainTypeExceptions.AlwaysTurnedCount + " | " + m_ExceptionsPath);
-                foreach (string name in TrainTypeExceptions.NamesInBothLists())
-                    Log.Warn("EXCEPTIONS | " + name + " is in both lists, so it is not turned");
+                TrainTypeExceptions.CreatePlayerFile(PlayerExceptionsPath);
             }
             catch (Exception e)
             {
-                m_Settings.ExceptionsError = e.Message;
-                Log.Warn("EXCEPTIONS | " + (TrainTypeExceptions.IsLoaded ? "not read, the previous list stays in use" : "not read, no train is turned")
-                    + " | " + m_ExceptionsPath + " | " + e.Message);
+                error = e.Message;
+                Log.Warn("EXCEPTIONS | player's list | could not be created | " + PlayerExceptionsPath + " | " + e.Message);
+            }
+            m_Settings.PlayerExceptionsError = error ?? Read(TrainTypeExceptions.Player, "player's list", PlayerExceptionsPath, "only the mod's list is used");
+        }
+
+        /// <summary>Returns null, or why the file could not be read.</summary>
+        private static string Read(TrainTypeExceptionList list, string name, string path, string withoutList)
+        {
+            try
+            {
+                if (path == null)
+                    throw new FileNotFoundException("the folder of the mod is unknown");
+                list.Load(path);
+                Log.Info("EXCEPTIONS | " + name + " | never turned " + list.NeverTurnedCount + ", always turned " + list.AlwaysTurnedCount + " | " + path);
+                foreach (string engine in list.NamesInBothSections())
+                    Log.Warn("EXCEPTIONS | " + name + " | " + engine + " is in both sections, so it is not turned");
+                return null;
+            }
+            catch (Exception e)
+            {
+                Log.Warn("EXCEPTIONS | " + name + " | not read, " + (list.IsLoaded ? "the previous list stays in use" : withoutList) + " | " + path + " | " + e.Message);
+                return e.Message;
+            }
+        }
+
+        /// <summary>Called by the button in the options. Never throws.</summary>
+        internal void OpenPlayerExceptionsFolder()
+        {
+            try
+            {
+                TrainTypeExceptions.CreatePlayerFile(PlayerExceptionsPath);
+                RemoteProcess.OpenFolder(Path.GetDirectoryName(PlayerExceptionsPath));
+            }
+            catch (Exception e)
+            {
+                Log.Warn("EXCEPTIONS | the folder could not be opened | " + PlayerExceptionsPath + " | " + e.Message);
             }
         }
 

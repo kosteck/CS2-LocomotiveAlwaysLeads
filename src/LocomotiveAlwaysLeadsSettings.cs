@@ -31,12 +31,22 @@ namespace CS2LocomotiveAlwaysLeads
             set { m_Mod?.ReloadExceptions(); }
         }
 
+        [SettingsUIButton]
+        public bool OpenPlayerExceptionsFolder
+        {
+            set { m_Mod?.OpenPlayerExceptionsFolder(); }
+        }
+
         /// <summary>Shown as text: the size of the list, why the file could not be read, or that the mod switched itself off.</summary>
         public string ExceptionsStatus => IsSwitchedOff() ? "! " + Text(kSwitchedOffId, "switched off after an error")
             : ExceptionsError != null ? "! " + ExceptionsError
-            : StatusText();
+            : StatusText(TrainTypeExceptions.Mod);
+
+        /// <summary>Shown as text: the size of the player's own list, or why the file could not be read.</summary>
+        public string PlayerExceptionsStatus => PlayerExceptionsError != null ? "! " + PlayerExceptionsError : StatusText(TrainTypeExceptions.Player);
 
         internal string ExceptionsError;
+        internal string PlayerExceptionsError;
         /// <summary>The mod stopped turning trains after an error.</summary>
         internal Func<bool> IsSwitchedOff = () => false;
 
@@ -59,15 +69,19 @@ namespace CS2LocomotiveAlwaysLeads
                 { "ReloadExceptionsDescription", GetOptionDescLocaleID(nameof(ReloadExceptions)) },
                 { "ExceptionsStatus", GetOptionLabelLocaleID(nameof(ExceptionsStatus)) },
                 { "ExceptionsStatusDescription", GetOptionDescLocaleID(nameof(ExceptionsStatus)) },
+                { "OpenPlayerExceptionsFolder", GetOptionLabelLocaleID(nameof(OpenPlayerExceptionsFolder)) },
+                { "OpenPlayerExceptionsFolderDescription", GetOptionDescLocaleID(nameof(OpenPlayerExceptionsFolder)) },
+                { "PlayerExceptionsStatus", GetOptionLabelLocaleID(nameof(PlayerExceptionsStatus)) },
+                { "PlayerExceptionsStatusDescription", GetOptionDescLocaleID(nameof(PlayerExceptionsStatus)) },
                 { "ExceptionsStatusValue", kStatusValueId },
                 { "SwitchedOff", kSwitchedOffId },
             };
         }
 
-        private static string StatusText()
+        private static string StatusText(TrainTypeExceptionList list)
         {
-            return Text(kStatusValueId, "{0} + {1}").Replace("{0}", TrainTypeExceptions.NeverTurnedCount.ToString(CultureInfo.InvariantCulture))
-                .Replace("{1}", TrainTypeExceptions.AlwaysTurnedCount.ToString(CultureInfo.InvariantCulture));
+            return Text(kStatusValueId, "{0} + {1}").Replace("{0}", list.NeverTurnedCount.ToString(CultureInfo.InvariantCulture))
+                .Replace("{1}", list.AlwaysTurnedCount.ToString(CultureInfo.InvariantCulture));
         }
 
         private static string Text(string id, string fallback)
