@@ -8,6 +8,14 @@
 
 **Input**: PO, 2026-12-15: whenever a train sets off, the mod checks whether it runs locomotive-first and turns it if not, at a platform or anywhere else. A predefined list says which train types are turned and which are left alone. In the train's details the player can change this for the type. The choice is kept in the mod's settings, not in the save. The mod's options have three modes: turn nothing, turn depending on the type, turn all trains and trams.
 
+## Status after release (2026-12-18)
+
+Released as 1.0.0 (2026-12-16) and 1.1.0 (2026-12-17), published on Paradox Mods as mod 172430. What was built differs from step 2 below, by decisions of the PO:
+
+- PO 2026-12-16: no mode per type and no control in the train's details. Instead a built-in list of exceptions in a text file (FR-003a to FR-003c). This replaces FR-006 (third mode), FR-007, FR-008, FR-013, User Story 3 and the per-type scenarios of User Story 2.
+- PO 2026-12-16: the player's own list in a separate file that updates do not replace (FR-010, FR-014, FR-015), released in 1.1.0.
+- A choice in the train's info panel may come back as a new feature with its own spec (002), after a feasibility check.
+
 ## Delivery in two steps (PO 2026-12-15)
 
 - **Step 1**: User Story 1 and the modes "turn nothing" and "all trains and trams" of User Story 2. Default: "all". No list. "Listed train" below then means any train or tram with a locomotive at exactly one end.
@@ -45,14 +53,16 @@ In the mod's options the player picks one of three modes: turn nothing, turn dep
 **Acceptance Scenarios**:
 
 1. **Given** the mode "turn nothing", **When** any train reverses, **Then** it runs as without the mod.
-2. **Given** the mode "depending on the type", **When** an unlisted train reverses, **Then** it is not turned.
+2. ~~**Given** the mode "depending on the type", **When** an unlisted train reverses, **Then** it is not turned.~~ Replaced on 2026-12-16: there is no such mode.
 3. **Given** the mode "all trains and trams", **When** an unlisted train or tram with its engine at one end only reverses, **Then** it sets off engine-first.
-4. **Given** the mode "all trains and trams", **When** a train of a type marked "do not turn" reverses, **Then** it is turned like any other.
+4. ~~**Given** the mode "all trains and trams", **When** a train of a type marked "do not turn" reverses, **Then** it is turned like any other.~~ Replaced on 2026-12-16 by FR-003a: listed types are never turned.
 5. **Given** a changed mode, **When** the game is restarted, **Then** the mode is kept.
 
 ---
 
 ### User Story 3 - Change the rule for a train type from its details (Priority: P3)
+
+**Not built.** Replaced on 2026-12-16 by the lists of exceptions (FR-003a to FR-003c, FR-010, FR-014, FR-015). Kept here as the source of a possible spec 002.
 
 The player opens a train's details and sees whether its type is turned. One click changes it: "do not turn this type" for a type that is turned, "always locomotive first for this type" for a type that is not.
 
@@ -89,20 +99,22 @@ The player opens a train's details and sees whether its type is turned. One clic
 - **FR-003b**: The list MUST be a text file in the package that can be read again from the options without a restart. If no list could be read, the mod MUST NOT turn any train (PO 2026-12-16).
 - **FR-004**: A turn MUST keep passengers, cargo, line, route and the original order of vehicles.
 - **FR-005**: If a turn is not possible, the train MUST stay unchanged and the log MUST state the reason.
-- **FR-006**: The options MUST offer three modes: turn nothing, depending on the type, all trains and trams.
-- **FR-007**: The mod MUST come with a predefined list of types that are turned and types that are left alone.
-- **FR-008**: The train's details MUST show the rule for its type and let the player switch it.
+- **FR-006**: The options MUST offer three modes: turn nothing, depending on the type, all trains and trams. Built with two modes: turn nothing, all trains and trams. Replaced on 2026-12-16, see "Status after release".
+- **FR-007**: The mod MUST come with a predefined list of types that are turned and types that are left alone. Built as FR-003a and FR-003c.
+- **FR-008**: ~~The train's details MUST show the rule for its type and let the player switch it.~~ Not built. Replaced on 2026-12-16, see "Status after release".
 - **FR-009**: The mode and the player's choices MUST be kept in the mod's settings, apply to every city and never be written into a save.
 - **FR-010**: The player's choice MUST win over the predefined list, also after an update. Since 1.1.0: a list of the player in its own file under `ModsData`, which the mod creates but never changes, and a button in the options that opens its folder (PO 2026-12-16).
 - **FR-011**: In the mode "all trains and trams", the mod MUST ignore the rules per type: every train and tram of FR-003 is turned, push-pull trains included (PO 2026-12-15). Replaced by FR-003a on 2026-12-16.
-- **FR-012**: Trams MUST be covered by the mode "all" and by the choice per type.
-- **FR-013**: The options MUST offer a reset to defaults, which removes the player's choices (PO 2026-12-15).
+- **FR-012**: Trams MUST be covered by the mode "all" and by the lists of exceptions.
+- **FR-013**: ~~The options MUST offer a reset to defaults, which removes the player's choices (PO 2026-12-15).~~ Not built: the player empties or deletes the own list instead. Replaced on 2026-12-16, see "Status after release".
+- **FR-014**: The player's list (`cs2-my-train-type-exceptions.json`) MUST be created empty, with instructions, if it is missing, and MUST NOT be changed by the mod afterwards. For a type in both lists, the player's list decides. A damaged player's list MUST NOT stop the mod's list from working; the options show why it could not be read (PO 2026-12-16, 1.1.0).
+- **FR-015**: The options MUST offer a button that opens the folder of the player's list, and one button that reads both lists again (PO 2026-12-16, 1.1.0).
 
 ### Key Entities
 
 - **Train type**: identified by its locomotive model; each variant of a locomotive counts as its own type.
-- **Rule for a type**: "turn" or "do not turn"; comes from the predefined list or from the player.
-- **Mode**: one of the three options, for the whole mod.
+- **Rule for a type**: "never turn" or "always turn"; comes from the mod's list or from the player's list, which wins.
+- **Mode**: "no" or "yes, trains and trams", for the whole mod.
 
 ## Success Criteria *(mandatory)*
 
@@ -111,19 +123,19 @@ The player opens a train's details and sees whether its type is turned. One clic
 - **SC-001**: In a test of at least 20 departures after a reversal, of which at least 5 away from platforms, every listed train sets off locomotive-first or the log gives a reason.
 - **SC-002**: No passenger leaves a train because of a turn.
 - **SC-003**: In the mode "turn nothing" no train is turned during a whole test session.
-- **SC-004**: A choice made in the train's details takes effect at the next departure of that type and is still there after a restart.
+- **SC-004**: An entry in the player's list takes effect after a reload, without a restart, and is still there after an update of the mod. (Replaced the choice in the train's details on 2026-12-16; passed in the game on 2026-12-18.)
 - **SC-005**: A city saved with the mod loads and runs without it.
 - **SC-006**: The PO notices no drop in speed or smoothness of the game.
 
 ## Assumptions
 
-- After installation the mode is "all trains and trams" in step 1. The default of step 2 is decided with step 2.
-- The predefined "turn" list starts with the Taurus trains of PDX 171197, 167100, 166746 and 171035 (Flixtrain).
+- After installation the mode is "all trains and trams".
+- ~~The predefined "turn" list starts with the Taurus trains of PDX 171197, 167100, 166746 and 171035 (Flixtrain).~~ Not needed: trains with an engine at one end are turned without a list.
 - Metro trains are left alone. The PO named trains and trams only.
 - The turn stays instant, without animation (PO 2026-12-14). Away from platforms it is therefore visible on open track.
 - A train that runs backwards without stopping is corrected at its next stop, not while it moves.
-- Turning trams is untested: 0.1 and 0.2 ignore them. Whether it works has to be shown during planning.
-- Reversals in the middle of a route are not solved yet: 0.2 refused two of them on 2026-12-15.
+- Turning trams was shown in the game on 2026-12-16 (Flexity NGT, Tatra single cars).
+- Reversals in the middle of a route were solved in 0.3 and shown in the game on 2026-12-15.
 
 ## Out of Scope
 

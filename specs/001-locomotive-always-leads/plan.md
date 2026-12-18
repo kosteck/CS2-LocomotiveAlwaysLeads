@@ -12,6 +12,8 @@ A train with its locomotive at the rear is turned in place before it drives off,
 |---|---|---|---|
 | 1 | 0.3 | Every departure, everywhere, trains and trams. Options: off / all (default) | FR-001 to FR-005, FR-009, FR-012; FR-006 and FR-011 without the mode per type |
 | 2 | later, only if the PO wants it | Mode "depending on the type", predefined list, control in the train's details, reset | FR-006 to FR-010, FR-013 |
+| 2, as built | 0.3.3 to 1.0.0 | Built-in list of exceptions in a JSON file with a reload button, instead of the mode per type and the control in the train's details (PO 2026-12-16) | FR-003a to FR-003c |
+| 2, as built | 1.1.0 | The player's own list under `ModsData` and a button that opens its folder | FR-010, FR-014, FR-015 |
 
 PO 2026-12-15: agreed to the split. The interface part of step 2 needs research first.
 

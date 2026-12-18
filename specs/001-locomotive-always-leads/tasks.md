@@ -1,4 +1,4 @@
-# Tasks: Locomotive Always Leads, step 1 (version 0.3)
+# Tasks: Locomotive Always Leads, step 1 (version 0.3) and its follow-ups up to 1.1.0
 
 **Input**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [quickstart.md](quickstart.md)
 
@@ -63,6 +63,26 @@
 
 - [x] T018 After the game round of 0.3 (T017): move the option texts from `src/LocomotiveAlwaysLeadsSettings.cs` to one file per language (`src/Localization/en-US.json`, `src/Localization/pl-PL.json`), so that a translation needs no C#; a missing language or text falls back to English; an offline check finds missing or unknown keys
 - [x] T026 Reword the mode option (PO 2026-12-16): "Turn trains: Off" can be read in two ways ("turn the trains off"). Proposed: "Keep the engine in front" with "No" / "Yes, trains and trams"; check the Polish text for the same problem. Also proposed by Claude: show "51 never, 4 always" instead of "51 + 4". Do it together with T018
+
+## Phase 6: Release 1.0.0 (PO 2026-12-16)
+
+- [x] T027 Internal name `CS2LocomotiveAlwaysLeads`, publish profiles, package of DLL and list only, offline test (170 checks); game test passed on 2026-12-16
+- [x] T028 New public repository with one clean commit; publication by the PO on 2026-12-16 as mod 172430
+
+## Phase 7: Fixes after an audit (1.0.1, not published on its own)
+
+- [x] T029 After an unexpected error the mod starts again with the next city, and the options say that it switched itself off; offline test of it (constitution principle I)
+- [x] T030 Corrected comment in `src/TrainTurner.cs`, the mod's number in the publishing file, texts
+
+## Phase 8: The player's own list (1.1.0, PO 2026-12-16)
+
+Written without its own spec update first, against the workflow of the constitution; this phase and FR-014, FR-015 were added afterwards, on 2026-12-18.
+
+- [x] T031 Split `src/TrainTypeExceptions.cs` into one list per file; the player's list wins over the mod's list in both directions (FR-010, FR-014)
+- [x] T032 Create the player's list empty, with instructions, under `ModsData/CS2LocomotiveAlwaysLeads`; never change an existing one
+- [x] T033 Button that opens its folder, one reload button for both lists, a status line for each list, English and Polish texts (FR-015)
+- [x] T034 Offline tests of the player's list: created, not overwritten, wins both ways, damaged, deleted (182 checks, 2026-12-17)
+- [x] T035 Publication of 1.1.0 on 2026-12-17 and game test by the PO on 2026-12-18; tags and GitHub releases v1.0.0 and v1.1.0
 
 ## Dependencies
 

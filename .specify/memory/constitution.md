@@ -1,4 +1,4 @@
-# CS2 Locomotive Always Leads Train Constitution
+# Locomotive Always Leads Constitution
 
 Approved by the Product Owner (PO) on 2026-12-15. Collects decisions that are already recorded, with dates, in the private decision log.
 
@@ -35,7 +35,7 @@ Approved by the Product Owner (PO) on 2026-12-15. Collects decisions that are al
 
 - The cost of the mod is measured and logged; it must stay unnoticeable in a large city.
 - Building MUST NOT install the mod. Copying a build to `Mods` needs the PO's agreement for that version, and a closed game.
-- Only the PO starts or stops the game, and only the PO publishes.
+- Only the PO starts or stops the game. Only the PO publishes, or Claude on an explicit request of the PO for that version (PO 2026-12-18).
 - Code, comments, commits and documents are in English. Everything is written so that the repository can become public: no personal data, no secrets.
 
 ## Workflow
@@ -49,4 +49,4 @@ Approved by the Product Owner (PO) on 2026-12-15. Collects decisions that are al
 
 The constitution comes before other project documents. The PO approves each change. Versions follow MAJOR (a principle removed or redefined), MINOR (added or widened), PATCH (wording).
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-15
+**Version**: 1.1.0 | **Ratified**: 2026-12-15 | **Last Amended**: 2026-12-18
