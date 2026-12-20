@@ -11,6 +11,37 @@
     "BR422VRREngineCar03",
     "BR422VRREngineCar04",
     "BR422VRREngineCar05",
+	// Paradox Mods 140670: S-Bahn Rheinland/Köln
+	"BR422RheinlandEngineCar01",
+	"BR422RheinlandEngineCar02",
+	"BR423SBahnKoelnEngineCar01",
+	"BR423SBahnKoelnEngineCar02",
+	// Paradox Mods 143463: S-Bahn Rostock Talent 2
+	"BR442SBahnRostockPantoEngineCar01",
+	"BR442SBahnRostockPantoEngineCar02",
+	"BR442SBahnRostockPantoEngineCar03",
+	"BR442SBahnRostockPantoEngineCar04",
+	// Paradox Mods 154345: S-Bahn Nürnberg Talent 2
+	"BR442SBahnNuernbergPantoEngineCar01",
+	"BR442SBahnNuernbergPantoEngineCar01-2",
+	// Paradox Mods 154344: S-Bahn München BR423/BR424
+	"BR423SBahnMuenchenEngineCar01",
+	"BR423SBahnMuenchenEngineCar01-2",
+	"BR423SBahnMuenchenEngineCar01-3",
+	"BR424SBahnMuenchenEngineCar01",
+	// Paradox Mods 154343: S-Bahn Stuttgart BR423/BR430
+	"BR423SBahnStuttgartEngineCar01",
+	"BR423SBahnStuttgartEngineCar01-2",
+	"BR423SBahnStuttgartEngineCar01-3",
+	"BR423SBahnStuttgartEngineCar02",
+	"BR423SBahnStuttgartEngineCar02-2",
+	"BR423SBahnStuttgartEngineCar02-3",
+	"BR430SBahnStuttgartEngineCar01",
+	"BR430SBahnStuttgartEngineCar01-2",
+	"BR430SBahnStuttgartEngineCar01-3",
+	"BR430SBahnStuttgartEngineCar02",
+	"BR430SBahnStuttgartEngineCar02-2",
+	"BR430SBahnStuttgartEngineCar02-3",
     // Paradox Mods 138056: Generic S-Bahn Pack: BR 422/423/424/426/430
     "BR424GenericEngineCar01",
     "BR424GenericEngineCar02",
@@ -49,6 +80,9 @@
     "BR412-GenericEngineCar04-X",
     "BR412-GenericEngineCar05TD",
     "BR412-GenericEngineCar05TD-X",
+	// Paradox Mods 147607: Generic ICE 4 "Zeeburg" | BR412
+	"BR412-ZeeburgEngineCar01",
+	"BR412-ZeeburgEngineCar01-X",
     // Paradox Mods 151909: Generic Flexity Tram Pack: NGT DXDD
     "FlexityNGT-GenericFrontPantoCar02",
     // Paradox Mods 151761: Dresden DVB: NGT DXDD & eCitaro Set
@@ -70,7 +104,29 @@
     "BR463GenericEngineCar01",
     "BR463GenericEngineCar01-1",
     "BR463GenericEngineCar01-3",
-    "BR463GenericEngineCar01-4"
+    "BR463GenericEngineCar01-4",
+	// DB Regio Bayern BR612
+	"BR612DBRegioBayernEngineCar01",
+	"BR612DBRegioBayernEngineCar01-1",
+	"BR612DBRegioBayernEngineCar01-2",
+	"BR612DBRegioBayernEngineCar01-3",
+	"BR612DBRegioBayernEngineCar02",
+	"BR612DBRegioBayernEngineCar02-1",
+	"BR612DBRegioBayernEngineCar01-2",
+	"BR612DBRegioBayernEngineCar01-3",
+	// DB Regio Bayern Siemens Mireo
+	"BR1463-DBRegioBayernEngineCar01",
+	"BR1463-DBRegioBayernEngineCar01-1",
+	// DB Regio Bayern Skoda BR102
+	"BR102-DBRegioBayernEngine01",
+	// Paradox Mods 170565: DB Schenker / DB Regio Nordost Siemens Taurus "Porsche"
+	"BR182-DBRegioNordOstEngine02",
+	// Paradox Mods 162241: bwegt: DB Regio Siemens Mireo
+	"BR463bwegtEngineCar01",
+	"BR463bwegtEngineCar01-1",
+	// Paradox Mods 162240: bwegt: DB Regio BR612
+	"BR612bwegtEngineCar01",
+	"BR612bwegtEngineCar01-1",
   ],
 
   // Turned although the mod would leave them alone by default: single cars and metro trains that have to run front first.
